@@ -78,7 +78,7 @@ Time to merge UI and Logic! Go to the UI files and build out the screens.
 In your UI code, create an `Avatar` component that takes a `firstName` and `lastName`.
 * **React Devs:** Use a `Box` with `.clip(CircleShape)` to make it round.
 
-### 2. The Countdown Timer (`SessionScreen.kt`)
+### 2. The Countdown Timer (`Session.kt`)
 Set up a countdown timer using Compose's `LaunchedEffect` (the equivalent of `useEffect`).
 
 * Pass the ticking `timeLeft` state into the Python developer's `formatSessionTime` function and display it on the screen.
