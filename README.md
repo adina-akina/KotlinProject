@@ -95,6 +95,6 @@ Kotlin Multiplatform doesn't use a "bridge" like React Native. It compiles direc
 1. Open `commonMain/.../App.kt` and uncomment the `expect fun setScreenOrientation()` declaration. Notice the IDE gets mad because the platforms haven't fulfilled the promise yet.
 2. Open `androidMain/.../Orientation.kt` and uncomment the `actual` Android implementation.
 3. Open `iosMain/.../Orientation.kt` and uncomment the `actual` iOS implementation. The error vanishes!
-4. Call `lockScreenOrientation()` when the "Start Session" button is clicked.
+4. Call `setScreenOrientation()` when the "Start Session" button is clicked.
 
 🎉 **Congratulations! You just built a truly native, cross-platform mobile app.**
