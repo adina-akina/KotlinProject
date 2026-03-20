@@ -3,9 +3,12 @@ package com.workshop.basics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,7 +37,7 @@ enum class Screen {
 // 🧠 MISSION 4: Native Magic
 // Declare an 'expect' function to lock screen orientation
 // This is like an Interface for the platforms to implement!
-//expect fun setScreenOrientation(isLandscape: Boolean)
+expect fun setScreenOrientation(isLandscape: Boolean)
 
 @Composable
 @Preview
@@ -68,7 +71,7 @@ fun Playground() {
 
     // Exercise 1: Flexbox vs. Compose
 
-//    Box(modifier = Modifier.fillMaxSize()) {
+//   Row(modifier = Modifier.fillMaxSize()) {
 //        Text("Item 1", fontSize = 30.sp)
 //        Text("Item 2", fontSize = 30.sp)
 //        Text("Item 3", fontSize = 30.sp)
@@ -76,23 +79,36 @@ fun Playground() {
 
 
     // Exercise 2: The CSS Mind-Bender
-
+//
 //    Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
 //        Text(
 //            text = "Workshop Participant",
 //            modifier = Modifier
 //                .background(Color.Cyan)
 //                .padding(32.dp)
+//
+//
+//
 //        )
 //    }
 
 
     // Exercise 3: Column vs LazyColumn
-
-//    Column(modifier = Modifier.fillMaxSize()) {
-//        for (i in 1..50) {
+//   Column(modifier = Modifier.fillMaxSize()){
+//       LazyColumn(modifier = Modifier.fillMaxSize()) {
+//            items(5000) {
+//                index -> Text("User #$index", modifier = Modifier.padding(16.dp))
+//            }
+//           item{
+//                   Text("User #$0", modifier = Modifier.padding(16.dp))
+//           }
+//       }
+//   }
+//    LazyColumn(modifier = Modifier.fillMaxSize()) {
+//        item{
+//        for (i in 1..5000) {
 //            Text("User #$i", modifier = Modifier.padding(16.dp))
-//        }
+//        }}
 //    }
 
 }

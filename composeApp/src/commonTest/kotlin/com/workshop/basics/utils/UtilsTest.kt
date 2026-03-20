@@ -26,8 +26,8 @@ class UtilsTest {
         assertEquals("01:00", formatSessionTime(60))
         assertEquals("02:05", formatSessionTime(125))
         assertEquals("59:59", formatSessionTime(3599))
-        assertEquals("1:00:00", formatSessionTime(3600))
-        assertEquals("1:01:05", formatSessionTime(3665))
+        assertEquals("01:00:00", formatSessionTime(3600))
+        assertEquals("01:01:05", formatSessionTime(3665))
         assertEquals("10:00:00", formatSessionTime(36000))
     }
 
