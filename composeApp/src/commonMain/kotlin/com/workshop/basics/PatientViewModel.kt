@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
 // Define a sealed interface PatientScreenState here!
 sealed interface PatientScreenState {
     data object Idle : PatientScreenState
-    // TODO: Add object Loading, data class Success(val patient: Patient), data class Error(val message: String)
+    data object Loading : PatientScreenState
+    data class Success(val patient: Patient) : PatientScreenState
+    data class Error(val message: String) : PatientScreenState
 }
 
 class PatientViewModel(private val sdk: PatientSDK) : ViewModel() {
@@ -29,11 +31,15 @@ class PatientViewModel(private val sdk: PatientSDK) : ViewModel() {
     }
 
     fun loadPatient() {
-        // 🧠 WORKSHOP CHALLENGE 2: Background Magic
-        // 1. Wrap your fetching logic inside viewModelScope.launch { ... }
-        // 2. Before fetching, emit the Loading state using _state.update { PatientScreenState.Loading }
-        // 3. Call sdk.getPatient() inside a standard try/catch block
-        // 4. On success, use .update to emit Success(patient)
-        // 5. On catch (e: Exception), emit Error(e.message ?: "Unknown Error")
+        // 🧠 WORKSHOP CHALLENGE 2: Background Magic Solution
+        viewModelScope.launch {
+            _state.update { PatientScreenState.Loading }
+            try {
+                val patient = sdk.getPatient(forceReload = true)
+                _state.update { PatientScreenState.Success(patient) }
+            } catch (e: Exception) {
+                _state.update { PatientScreenState.Error(e.message ?: "Unknown Error") }
+            }
+        }
     }
 }

@@ -28,20 +28,30 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.workshop.basics.PatientViewModel
 
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.workshop.basics.PatientScreenState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(viewModel: PatientViewModel, onNavigateBack: () -> Unit) {
     val state by viewModel.state.collectAsState()
+    val isRefreshing = state is PatientScreenState.Loading
     
-    // 🧠 WORKSHOP CHALLENGE 3: Swipe to Refresh
-    // 1. Wrap your main UI content inside Compose Material 3's PullToRefreshBox
-    // 2. Hook the isRefreshing parameter strictly to the ViewModel's state (e.g., isRefreshing = state is PatientScreenState.Loading)
-    // 3. Hook the "pull" action (onRefresh) directly back into the viewModel.loadPatient() function you just built in Challenge 2!
-    
-    Column (
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ){
+    // 🧠 WORKSHOP CHALLENGE 3: Swipe to Refresh Solution
+    PullToRefreshBox(
+        isRefreshing = isRefreshing,
+        onRefresh = { viewModel.loadPatient() },
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Column (
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ){
         Text(
             text = "Settings Page",
             style = MaterialTheme.typography.headlineMedium
@@ -49,17 +59,21 @@ fun SettingsScreen(viewModel: PatientViewModel, onNavigateBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 🧠 WORKSHOP CHALLENGE 1 - PART B: State Machine
-        // Replace this static Avatar with an exhaustive when(state) { ... } block!
-        // is PatientScreenState.Loading -> CircularProgressIndicator()
-        // is PatientScreenState.Error -> Text("Error: ${state.message}")
-        // is PatientScreenState.Success -> Avatar(state.patient)
-        
-        Avatar(
-            firstName = "Erin",
-            lastName = "Smith"
-        )
+        // 🧠 WORKSHOP CHALLENGE 1 - PART B: State Machine Solution
+        when (state) {
+            is PatientScreenState.Idle -> {}
+            is PatientScreenState.Loading -> CircularProgressIndicator()
+            is PatientScreenState.Error -> Text("Error: ${(state as PatientScreenState.Error).message}")
+            is PatientScreenState.Success -> {
+                val patient = (state as PatientScreenState.Success).patient
+                Avatar(
+                    firstName = patient.firstName,
+                    lastName = patient.lastName
+                )
+            }
+        }
         Button(onClick = onNavigateBack) { Text("Back to Dashboard") }
+        }
     }
 }
 
