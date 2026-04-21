@@ -1,0 +1,5 @@
+# This is an example of what your local.properties file should look like.
+# Copy this file, rename it to 'local.properties', and fill in your actual values.
+
+# Workshop Keys
+AUTH_TOKEN=your_auth0_bearer_token_here

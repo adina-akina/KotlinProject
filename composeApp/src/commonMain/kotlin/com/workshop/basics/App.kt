@@ -26,7 +26,10 @@ import androidx.compose.ui.unit.sp
 import com.workshop.basics.ui.screens.DashboardTodayScreen
 import com.workshop.basics.ui.screens.SessionScreen
 import com.workshop.basics.ui.screens.SettingsScreen
-
+import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.workshop.basics.network.PatientApi
 
 enum class Screen {
     DashboardToday,
@@ -42,6 +45,9 @@ expect fun setScreenOrientation(isLandscape: Boolean)
 @Composable
 @Preview
 fun App() {
+    val viewModel = viewModel { PatientViewModel(PatientSDK(PatientApi())) }
+    val state by viewModel.state.collectAsState()
+
     var currentScreen by remember { mutableStateOf(Screen.DashboardToday) }
 
     MaterialTheme {
@@ -53,6 +59,7 @@ fun App() {
                 )
 
                 Screen.Settings -> SettingsScreen(
+                    patient = state.patient,
                     onNavigateBack = { currentScreen = Screen.DashboardToday }
                 )
 
@@ -111,4 +118,19 @@ fun Playground() {
 //        }}
 //    }
 
+}
+
+@Composable
+fun PatientApp(viewModel: PatientViewModel) {
+    // This perfectly maps to a React Hook observing a global store
+    val state by viewModel.state.collectAsState()
+
+    if (state.isLoading) {
+        CircularProgressIndicator()
+    } else if (state.error != null) {
+        Text("Error: ${state.error}")
+    } else {
+        // Render your UI here using state.patient
+        Text("Loaded patient: ${state.patient?.firstName}!")
+    }
 }

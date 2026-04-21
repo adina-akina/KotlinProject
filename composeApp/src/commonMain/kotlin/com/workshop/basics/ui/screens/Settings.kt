@@ -21,9 +21,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.workshop.basics.ui.utils.getInitials
+import com.workshop.basics.entity.Patient
 
 @Composable
-fun SettingsScreen(onNavigateBack: () -> Unit) {
+fun SettingsScreen(patient: Patient? = null, onNavigateBack: () -> Unit) {
     Column (
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -38,7 +39,10 @@ fun SettingsScreen(onNavigateBack: () -> Unit) {
 
         // 🧠 MISSION 3: Build the Avatar Component
         // Once implemented, uncomment the line below to test it!
-        Avatar("Erin", "Smith")
+        Avatar(
+            firstName = patient?.firstName ?: "Erin",
+            lastName = patient?.lastName ?: "Smith"
+        )
 
 
         Button(onClick = onNavigateBack) { Text("Back to Dashboard") }
