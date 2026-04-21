@@ -7,8 +7,6 @@ class PatientSDK(val api: PatientApi) {
     
     @Throws(Exception::class)
     suspend fun getPatient(forceReload: Boolean): Patient {
-        // In a real app, you check SQL cache here. 
-        // For the workshop, just fetch from the API:
         return api.getPatient()
     }
 }

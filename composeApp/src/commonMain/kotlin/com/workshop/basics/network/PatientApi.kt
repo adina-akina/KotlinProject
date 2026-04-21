@@ -32,12 +32,9 @@ class PatientApi {
             }
             level = LogLevel.ALL
         }
-        // Redirects are enabled by default, but let's be explicit and ensure it's configured correctly
         install(HttpRedirect) {
-            // checkRedirect = { true } // This was previously checkRedirects
         }
         defaultRequest {
-            // Ensure we don't double the Bearer prefix if it's already in the config
             val token = BuildConfig.AUTH_TOKEN.removePrefix("Bearer ").trim()
             bearerAuth(token) 
         }
@@ -46,7 +43,6 @@ class PatientApi {
     suspend fun getPatient(): Patient {
         println("KTOR_LOG: Executing GET request...")
         try {
-            // Using the URL with a trailing slash to avoid 307 redirects from the server
             val response = httpClient.get("https://backend-dev.akina.cloud/patients/information/")
             println("KTOR_LOG: Response Status: ${response.status}")
             

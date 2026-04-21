@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.workshop.basics.Playground
+
 
 data class User(val firstName: String, val lastName: String)
 
@@ -48,7 +48,7 @@ fun DashboardTodayScreen(
                 Text("Profile Settings")
             }
         }
-        Playground()
+
 
     }
 }

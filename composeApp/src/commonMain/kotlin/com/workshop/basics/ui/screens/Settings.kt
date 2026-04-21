@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,8 +24,19 @@ import androidx.compose.ui.unit.dp
 import com.workshop.basics.ui.utils.getInitials
 import com.workshop.basics.entity.Patient
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.workshop.basics.PatientViewModel
+
 @Composable
-fun SettingsScreen(patient: Patient? = null, onNavigateBack: () -> Unit) {
+fun SettingsScreen(viewModel: PatientViewModel, onNavigateBack: () -> Unit) {
+    val state by viewModel.state.collectAsState()
+    
+    // 🧠 WORKSHOP CHALLENGE 3: Swipe to Refresh
+    // 1. Wrap your main UI content inside Compose Material 3's PullToRefreshBox
+    // 2. Hook the isRefreshing parameter strictly to the ViewModel's state (e.g., isRefreshing = state is PatientScreenState.Loading)
+    // 3. Hook the "pull" action (onRefresh) directly back into the viewModel.loadPatient() function you just built in Challenge 2!
+    
     Column (
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -37,14 +49,16 @@ fun SettingsScreen(patient: Patient? = null, onNavigateBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 🧠 MISSION 3: Build the Avatar Component
-        // Once implemented, uncomment the line below to test it!
+        // 🧠 WORKSHOP CHALLENGE 1 - PART B: State Machine
+        // Replace this static Avatar with an exhaustive when(state) { ... } block!
+        // is PatientScreenState.Loading -> CircularProgressIndicator()
+        // is PatientScreenState.Error -> Text("Error: ${state.message}")
+        // is PatientScreenState.Success -> Avatar(state.patient)
+        
         Avatar(
-            firstName = patient?.firstName ?: "Erin",
-            lastName = patient?.lastName ?: "Smith"
+            firstName = "Erin",
+            lastName = "Smith"
         )
-
-
         Button(onClick = onNavigateBack) { Text("Back to Dashboard") }
     }
 }
@@ -60,10 +74,6 @@ fun Avatar(
     textColor: Color = Color.White,
     modifier: Modifier = Modifier
 ) {
-    // 🧠 MISSION 3: Build the Avatar Component
-    // 1. Call your logic function to get initials
-    // 2. Use a Box as a container (like <div class="rounded-full">)
-    // 3. Display the initials inside the Box
     
     // TODO: Implementation goes here
 

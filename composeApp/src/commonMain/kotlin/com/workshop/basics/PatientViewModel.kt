@@ -9,17 +9,17 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// This is your "Sealed Class" / loading state model
-data class PatientScreenState(
-    val isLoading: Boolean = false,
-    val patient: Patient? = null,
-    val error: String? = null
-)
+// 🧠 WORKSHOP CHALLENGE 1 - PART A: Sealed Classes
+// Define a sealed interface PatientScreenState here!
+sealed interface PatientScreenState {
+    data object Idle : PatientScreenState
+    // TODO: Add object Loading, data class Success(val patient: Patient), data class Error(val message: String)
+}
 
 class PatientViewModel(private val sdk: PatientSDK) : ViewModel() {
     
     // The Zustand-like internal state
-    private val _state = MutableStateFlow(PatientScreenState())
+    private val _state = MutableStateFlow<PatientScreenState>(PatientScreenState.Idle)
     
     // The public read-only state observed by the UI
     val state: StateFlow<PatientScreenState> = _state.asStateFlow()
@@ -29,16 +29,11 @@ class PatientViewModel(private val sdk: PatientSDK) : ViewModel() {
     }
 
     fun loadPatient() {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, error = null) }
-            try {
-                val patient = sdk.getPatient(forceReload = true)
-                _state.update { it.copy(isLoading = false, patient = patient) }
-            } catch (e: Exception) {
-                println("Ktor API Error: ${e.message}")
-                e.printStackTrace()
-                _state.update { it.copy(isLoading = false, error = e.message) }
-            }
-        }
+        // 🧠 WORKSHOP CHALLENGE 2: Background Magic
+        // 1. Wrap your fetching logic inside viewModelScope.launch { ... }
+        // 2. Before fetching, emit the Loading state using _state.update { PatientScreenState.Loading }
+        // 3. Call sdk.getPatient() inside a standard try/catch block
+        // 4. On success, use .update to emit Success(patient)
+        // 5. On catch (e: Exception), emit Error(e.message ?: "Unknown Error")
     }
 }
