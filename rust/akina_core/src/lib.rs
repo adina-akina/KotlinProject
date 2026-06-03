@@ -1,7 +1,7 @@
 // This is a simplified version of the geometry that maia_core (~/Work/maia-rs) does
 // at its core. In a future milestone, this will be replaced by calling maia_core directly.
 //
-// 🧩 CHALLENGE 3a — Make this function visible across the FFI boundary
+// 🧩 CHALLENGE 2a — Make this function visible across the FFI boundary
 //
 // By default Rust functions are private to Rust. Two additions make it callable
 // from C — and therefore from Kotlin via JNI:
@@ -9,11 +9,8 @@
 //   2. `pub extern "C"` — makes it public and uses C calling conventions
 // 📖 https://doc.rust-lang.org/nomicon/ffi.html#rust-side
 //
-// 🧩 CHALLENGE 3b — JNI naming convention
-//
-// Android's JNI requires the native function name to follow the pattern:
-//   Java_<package>_<ClassName>_<methodName>
-// with dots in the package replaced by underscores.
+// JNI naming convention: Java_<package>_<ClassName>_<methodName>
+// Dots in the package are replaced by underscores.
 // Our Kotlin class is `com.workshop.basics.RustBridge`, method is `computeJointAngle`.
 // 📖 https://developer.android.com/training/articles/perf-jni
 
@@ -24,8 +21,7 @@
 /// - _env: pointer to the JNI environment (lets Rust call back into Java if needed)
 /// - _obj: pointer to the Kotlin RustBridge object instance
 /// We don't use either here, but they must be present to match the JNI calling convention.
-#[no_mangle]
-pub extern "C" fn Java_com_workshop_basics_RustBridge_computeJointAngle(
+fn Java_com_workshop_basics_RustBridge_computeJointAngle(
     _env: *mut std::ffi::c_void,
     _obj: *mut std::ffi::c_void,
     ax: f32,
@@ -44,3 +40,51 @@ pub extern "C" fn Java_com_workshop_basics_RustBridge_computeJointAngle(
     }
     (dot / mag).clamp(-1.0, 1.0).acos().to_degrees()
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║                                                                  ║
+// ║               ⚠️  SPOILER WARNING — SOLUTIONS BELOW  ⚠️          ║
+// ║                                                                  ║
+// ║        Scroll past this only after attempting the challenge.     ║
+// ║                                                                  ║
+// ╚══════════════════════════════════════════════════════════════════╝
+
+// SOLUTION — Challenge 2a:
+// Add these two things before `fn`:
+//
+// #[no_mangle]
+// pub extern "C" fn Java_com_workshop_basics_RustBridge_computeJointAngle(
+//     ...
+// )

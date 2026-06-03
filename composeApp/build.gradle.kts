@@ -44,10 +44,6 @@ kotlin {
         }
     }
     
-    sourceSets.all {
-        languageSettings.optIn("kotlin.experimental.ExperimentalMultiplatformApi")
-    }
-
     sourceSets {
 
         commonMain.dependencies {
@@ -111,4 +107,11 @@ android {
 
 dependencies {
     debugImplementation(libs.compose.uiTooling)
+}
+
+// Suppress Beta warning for expect/actual classes and objects across all targets
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
 }

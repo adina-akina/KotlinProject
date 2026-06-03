@@ -41,7 +41,7 @@ fun SettingsScreen(viewModel: PatientViewModel, onNavigateBack: () -> Unit) {
     val state by viewModel.state.collectAsState()
     val isRefreshing = state is PatientScreenState.Loading
     
-    // 🧠 WORKSHOP CHALLENGE 3: Swipe to Refresh Solution
+
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = { viewModel.loadPatient() },
@@ -59,7 +59,6 @@ fun SettingsScreen(viewModel: PatientViewModel, onNavigateBack: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 🧠 WORKSHOP CHALLENGE 1 - PART B: State Machine Solution
         when (state) {
             is PatientScreenState.Idle -> {}
             is PatientScreenState.Loading -> CircularProgressIndicator()

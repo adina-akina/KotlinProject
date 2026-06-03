@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// 🧠 WORKSHOP CHALLENGE 1 - PART A: Sealed Classes
-// Define a sealed interface PatientScreenState here!
+
+
 sealed interface PatientScreenState {
     data object Idle : PatientScreenState
     data object Loading : PatientScreenState
@@ -31,7 +31,6 @@ class PatientViewModel(private val sdk: PatientSDK) : ViewModel() {
     }
 
     fun loadPatient() {
-        // 🧠 WORKSHOP CHALLENGE 2: Background Magic Solution
         viewModelScope.launch {
             _state.update { PatientScreenState.Loading }
             try {
