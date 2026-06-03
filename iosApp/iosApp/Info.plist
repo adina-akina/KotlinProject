@@ -6,5 +6,7 @@
 	<true/>
     <key>UIRequiresFullScreen</key>
     <true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera is used during training sessions to monitor your form.</string>
 </dict>
 </plist>

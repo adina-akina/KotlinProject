@@ -44,6 +44,10 @@ kotlin {
         }
     }
     
+    sourceSets.all {
+        languageSettings.optIn("kotlin.experimental.ExperimentalMultiplatformApi")
+    }
+
     sourceSets {
 
         commonMain.dependencies {
@@ -65,6 +69,9 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.android)
+            implementation(libs.androidx.camera.camera2)
+            implementation(libs.androidx.camera.lifecycle)
+            implementation(libs.androidx.camera.view)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)

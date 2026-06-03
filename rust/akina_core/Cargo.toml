@@ -1,0 +1,8 @@
+[package]
+name = "akina_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "akina_core"
+crate-type = ["cdylib", "staticlib"]

@@ -1,0 +1,19 @@
+# Kotlin/Native cinterop definition file.
+# This tells the Kotlin compiler where to find the C header and the compiled
+# Rust static library (.a) for iOS.
+#
+# To wire this up:
+#   1. Compile Rust: cargo build --target aarch64-apple-ios-sim --release
+#   2. Add to build.gradle.kts under the iosTarget compilations block:
+#        cinterops {
+#            val akina_core by creating {
+#                defFile = project.file("src/iosMain/interop/akina_core.def")
+#                packageName = "akina_core"
+#            }
+#        }
+
+headers = akina_core.h
+headerFilter = akina_core.h
+staticLibraries = libakina_core.a
+libraryPaths = ../../../rust/akina_core/target/aarch64-apple-ios-sim/release
+compilerOpts = -I../../../rust/akina_core/include
