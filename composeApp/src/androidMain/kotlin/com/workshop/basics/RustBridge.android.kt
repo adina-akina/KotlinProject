@@ -13,11 +13,7 @@ actual object RustBridge {
     // `external` means: the body lives in the native library you just loaded.
     // The function name must exactly match the name in the compiled .so.
     // 📖 https://developer.android.com/training/articles/perf-jni
-    actual external fun computeJointAngle(
-        ax: Float, ay: Float,
-        bx: Float, by: Float,
-        cx: Float, cy: Float,
-    ): Float
+
 }
 
 
